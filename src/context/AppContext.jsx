@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { loadData, saveData, initialData } from '../utils/storage';
+import { generateUUID } from '../utils/uuid';
 
 const AppContext = createContext();
 
@@ -20,7 +21,7 @@ export const AppProvider = ({ children }) => {
   // Habits
   const addHabit = useCallback((habit) => {
     const newHabit = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       createdAt: new Date().toISOString(),
       ...habit
     };
@@ -72,7 +73,7 @@ export const AppProvider = ({ children }) => {
   // Goals
   const addGoal = useCallback((goal) => {
     const newGoal = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       createdAt: new Date().toISOString(),
       ...goal
     };
