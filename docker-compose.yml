@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  streaks:
+    build: .
+    container_name: streaks_app
+    ports:
+      - "5642:5642"
+    restart: always
